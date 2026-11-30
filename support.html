@@ -2,16 +2,23 @@
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>使用帮助 · 片刻 A Moment</title>
 <meta name="title-zh" content="使用帮助 · 片刻 A Moment"><meta name="title-en" content="Support · A Moment">
-<meta name="description" content="片刻 A Moment — Mac 休息与喝水提醒。Break and water reminders for your Mac. Support and privacy policy.">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=20261116"><script src="language.js?v=20261115"></script></head>
+<meta name="description" content="片刻 A Moment — Mac 与 Windows 休息与喝水提醒。Break and water reminders for Mac and Windows. Support and privacy policy.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=20261130"><script src="language.js?v=20261115"></script></head>
 <body><a class="skip" href="#main"><span data-copy="zh" lang="zh-Hans">跳至内容</span><span data-copy="en" lang="en">Skip to content</span></a>
 <header><a class="brand" href="index.html"><img src="icon.png" alt="" width="44" height="44"><span><span data-copy="zh" lang="zh-Hans">片刻 <small>A Moment</small></span><span data-copy="en" lang="en">A Moment <small>片刻</small></span></span></a>
-<div class="header-links"><nav aria-label="主导航 / Navigation"><a href="support.html" aria-current="page"><span data-copy="zh" lang="zh-Hans">支持</span><span data-copy="en" lang="en">Support</span></a><a href="privacy.html"><span data-copy="zh" lang="zh-Hans">隐私</span><span data-copy="en" lang="en">Privacy</span></a><a class="download-link" data-app-store href="https://apps.apple.com/cn/app/id6830665862?mt=12"><span data-copy="zh" lang="zh-Hans">下载</span><span data-copy="en" lang="en">Download</span></a></nav><nav class="language-picker" aria-label="语言 / Language"><a href="?lang=zh" data-language="zh" lang="zh-Hans">简体中文</a><a href="?lang=en" data-language="en" lang="en">English</a></nav><label class="store-picker"><span data-copy="zh" lang="zh-Hans">App Store 地区</span><span data-copy="en" lang="en">App Store region</span><select id="store-region" aria-describedby="store-region-help">
+<div class="header-links"><nav aria-label="主导航 / Navigation"><a href="support.html" aria-current="page"><span data-copy="zh" lang="zh-Hans">支持</span><span data-copy="en" lang="en">Support</span></a><a href="privacy.html"><span data-copy="zh" lang="zh-Hans">隐私</span><span data-copy="en" lang="en">Privacy</span></a><a class="download-link" href="index.html#downloads"><span data-copy="zh" lang="zh-Hans">下载</span><span data-copy="en" lang="en">Download</span></a></nav><nav class="language-picker" aria-label="语言 / Language"><a href="?lang=zh" data-language="zh" lang="zh-Hans">简体中文</a><a href="?lang=en" data-language="en" lang="en">English</a></nav><label class="store-picker"><span data-copy="zh" lang="zh-Hans">App Store 地区</span><span data-copy="en" lang="en">App Store region</span><select id="store-region" aria-describedby="store-region-help">
 <option value="cn">中国大陆 / China mainland</option><option value="us">United States</option><option value="jp">日本 / Japan</option><option value="kr">대한민국 / South Korea</option><option value="vn">Việt Nam / Vietnam</option><option value="th">ไทย / Thailand</option>
 </select><small id="store-region-help"><span data-copy="zh" lang="zh-Hans">请选择 Apple 账户所在地区</span><span data-copy="en" lang="en">Choose your Apple Account region</span></small></label></div></header>
 <main id="main"><div class="document"><p class="eyebrow">A MOMENT · 片刻</p><h1><span data-copy="zh" lang="zh-Hans">使用帮助</span><span data-copy="en" lang="en">Support</span></h1><nav class="languages" aria-label="文档语言 / Document language"><a href="#zh">简体中文 ↓</a><a href="#en">English ↓</a></nav><p>联系 / Contact：<a href="mailto:chirsen@163.com">chirsen@163.com</a>。</p>
 <section id="zh" lang="zh" data-copy="zh"><h2>简体中文</h2>
-<h3>1.1.0 更新说明（待发布）</h3>
+<h3>Windows 预览版 0.1.0-preview.2</h3><ul class="guide">
+<li>在<a href="index.html#downloads">下载页面</a>按电脑架构选择 x64（Intel / AMD）或 ARM64（Snapdragon / ARM）。完整解压 ZIP 后运行 EXE，无需预装 .NET 或管理员权限；首次启动可能需要几秒钟。</li>
+<li>关闭主窗口后仍在系统托盘提醒。要完全退出，右键托盘图标 → 退出。开启登录启动后请保留 EXE 的位置；移动后重新保存该选项。</li>
+<li>通过提醒右侧“…”调整间隔、目标、预告卡片及休息时长。在设置里切换语言、导入或导出统计备份。</li>
+<li>习惯页末尾每个自然月首次进入时显示支付宝支持卡片。关闭或离开后当月不再出现，重启也不重复。金额自愿，不会改变任何功能；Windows 预览版未接入 Mac App Store 购买权益。</li>
+<li>数据保存在 <code>%LOCALAPPDATA%\PianKe\state.json</code>。更新时退出应用，替换 EXE；用户数据会保留。删除数据前先导出备份，退出应用后再删除确认属于片刻的数据目录。自行导出的备份需单独管理。</li>
+<li>预览版未签名，Windows 可能显示未知发布者。ARM64 在 Windows 11 虚拟机测试；x64 仅经过 ARM 兼容层验证，实机多屏、锁屏/睡眠和长时间运行仍需测试。请附版本、架构和操作步骤反馈问题。</li></ul>
+<h3>Mac 1.1.0 更新说明（待发布）</h3>
 <p>以下功能尚未上架，当前 App Store 下载仍为 1.0.0。</p>
 <ul class="guide">
 <li>在每条提醒的“…” → 编辑中设置“达标后继续提醒”。喝水默认达标后当天不再提醒，次日恢复；休息和自定义默认继续。关闭后不会自动关掉已出现、尚未回应的喝水窗口。</li>
@@ -22,7 +29,7 @@
 <li>连接外接显示器后，休息窗口按各自屏幕大小显示，任意屏幕均可跳过。按 Esc 也会跳过本轮休息；喝水和自定义小窗需先获得键盘焦点，不会主动打断输入。</li>
 <li>屏幕布局变化后重新适配，保留剩余休息时间。喝水提示不超时关闭；动画在被遮挡或收起后停止。</li>
 </ul>
-<h3>当前版本使用帮助</h3>
+<h3>Mac 当前版本使用帮助</h3>
 <ul class="guide">
 <li><strong>免费试用</strong>：免费下载后，在首页领取「30 天试用」，从 Apple 确认领取时起连续计算 30 天。到期不自动扣款；提醒和预览停止，历史记录仍可查看、导入和导出。</li>
 <li><strong>永久解锁</strong>：在「试用与购买」中一次付费，永久使用全部提醒。中国大陆 ¥9.90，美国 $1.49，以购买页面显示的 App Store 价格为准。没有订阅费用。</li>
@@ -41,7 +48,14 @@
 <p>隐私政策：<a href="privacy.html#zh">查看隐私政策</a>。</p>
 </section>
 <section id="en" lang="en" data-copy="en"><h2>English</h2>
-<h3>Version 1.1.0 update guide (coming soon)</h3>
+<h3>Windows preview 0.1.0-preview.2</h3><ul class="guide">
+<li>Choose x64 (Intel / AMD) or ARM64 (Snapdragon / ARM) on the <a href="index.html#downloads">download page</a>. Unzip the complete archive and run the EXE. No separate .NET installation or administrator rights are needed. First launch may take a few seconds.</li>
+<li>Closing the main window keeps reminders in the system tray. Right-click the tray icon → Quit to exit. Keep the EXE in place if sign-in startup is enabled; save that setting again after moving it.</li>
+<li>Use each reminder’s “…” to change its interval, daily goal, advance card and break length. Settings contains language selection and history import/export.</li>
+<li>An Alipay support card appears at the bottom of Habits on the first visit each calendar month. Closing it or leaving Habits dismisses it for that month, including after a restart. Support is voluntary and changes no features. The Windows preview does not use Mac App Store purchase access.</li>
+<li>Data lives in <code>%LOCALAPPDATA%\PianKe\state.json</code>. Quit and replace the EXE to update; your data stays in place. To delete data, export a backup first, quit, and remove the verified A Moment data directory. Manage separately exported backups yourself.</li>
+<li>The preview is unsigned. Tested on a Windows 11 ARM64 VM; x64 uses the system compatibility layer. Real-device multiple displays, lock/sleep and long sessions still need testing. Include the version, architecture and steps when reporting issues.</li></ul>
+<h3>Mac version 1.1.0 update guide (coming soon)</h3>
 <p>These features are not available yet. The current App Store download is version 1.0.0.</p>
 <ul class="guide">
 <li>Use each reminder’s “…” → Edit to choose whether it continues after the daily goal. Water stops for the day by default and resumes the next day; breaks and custom reminders continue. An unanswered water window stays open until you respond.</li>
@@ -52,7 +66,7 @@
 <li>Each connected display gets a break window that fits its own size, with Skip on every screen. Esc also skips the current break. Water/custom windows accept Esc when focused; they do not take focus automatically.</li>
 <li>Display layout changes keep the remaining rest time. Water prompts wait for your response, while animation stops when covered or hidden.</li>
 </ul>
-<h3>Help for the current version</h3>
+<h3>Help for the current Mac version</h3>
 <ul class="guide">
 <li><strong>Free trial:</strong> Download for free and claim the 30-day Trial from the main window. The 30 consecutive days begin with the original Apple-confirmed transaction. No automatic charge follows. At expiry, reminders and previews stop; history viewing, import and export remain available.</li>
 <li><strong>Permanent unlock:</strong> Make a one-time purchase in Trial &amp; Purchases for all reminders. China mainland ¥9.90; US $1.49. Check the localized App Store price shown before purchase. There is no subscription.</li>
