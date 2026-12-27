@@ -8,13 +8,17 @@
   const preferredLanguage = supportsRequest ? requestedLanguage : browserLanguage;
   let language = preferredLanguage.toLowerCase().startsWith('zh') ? 'zh' : 'en';
   if (supportsAnchor) language = documentLanguage;
+  const fixedLanguage = document.documentElement.dataset.pageLanguage;
+  if (fixedLanguage) language = fixedLanguage;
 
   document.documentElement.dataset.language = language;
-  document.documentElement.lang = language === 'zh' ? 'zh-Hans' : 'en';
-  document.title = document.querySelector(`meta[name="title-${language}"]`).content;
+  document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language;
+  const localizedTitle = document.querySelector(`meta[name="title-${language}"]`);
+  if (localizedTitle) document.title = localizedTitle.content;
 
   document.addEventListener('DOMContentLoaded', () => {
     const storePicker = document.querySelector('#store-region');
+    if (!storePicker) return;
     const supportedRegions = [...storePicker.options].map(option => option.value);
     const requestedRegion = pageURL.searchParams.get('store');
     let browserRegion = 'us';
@@ -34,11 +38,16 @@
       if (!isWebsiteLink) continue;
 
       const selectedLanguage = link.dataset.language;
+      const isStaticLanguageLink = link.hasAttribute('data-locale-link');
+      if (isStaticLanguageLink) {
+        if (selectedLanguage === language) link.setAttribute('aria-current', 'page');
+        continue;
+      }
       const anchorLanguage = url.hash.slice(1);
       const hasLanguageAnchor = ['zh', 'en'].includes(anchorLanguage);
       const isLocalAnchor = link.getAttribute('href').startsWith('#') && !hasLanguageAnchor;
       if (isLocalAnchor) continue;
-      let linkLanguage = language;
+      let linkLanguage = language === 'zh' ? 'zh' : 'en';
       if (hasLanguageAnchor) linkLanguage = anchorLanguage;
       if (selectedLanguage) {
         linkLanguage = selectedLanguage;
@@ -59,7 +68,8 @@
           continue;
         }
         const isWebsiteLink = url.origin === pageURL.origin && url.pathname.startsWith(new URL('.', pageURL).pathname);
-        if (isWebsiteLink && url.searchParams.has('lang')) {
+        const preservesRegion = url.searchParams.has('lang') || link.hasAttribute('data-locale-link');
+        if (isWebsiteLink && preservesRegion) {
           url.searchParams.set('store', storeRegion);
           link.href = url.href;
         }

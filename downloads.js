@@ -12,10 +12,20 @@
     if (!target) return;
     primary.removeAttribute('data-app-store');
     primary.href = target.href;
-    primary.querySelector('[data-platform-label="zh"]').textContent = `下载 Windows ${architecture.toUpperCase()} 预览版`;
-    primary.querySelector('[data-platform-label="en"]').textContent = `Download Windows ${architecture.toUpperCase()} preview`;
-    document.querySelector('[data-platform-note="zh"]').textContent = 'Windows 11 · 免费预览 · 解压后运行 EXE';
-    document.querySelector('[data-platform-note="en"]').textContent = 'Windows 11 · Free preview · Unzip and run the EXE';
+    const chineseLabel = primary.querySelector('[data-platform-label="zh"]');
+    const englishLabel = primary.querySelector('[data-platform-label="en"]');
+    const chineseNote = document.querySelector('[data-platform-note="zh"]');
+    const englishNote = document.querySelector('[data-platform-note="en"]');
+    if (chineseLabel) chineseLabel.textContent = `下载 Windows ${architecture.toUpperCase()} 预览版`;
+    if (englishLabel) englishLabel.textContent = `Download Windows ${architecture.toUpperCase()} preview`;
+    if (chineseNote) chineseNote.textContent = 'Windows 11 · 免费预览 · 解压后运行 EXE';
+    if (englishNote) englishNote.textContent = 'Windows 11 · Free preview · Unzip and run the EXE';
+    const localizedLabel = primary.querySelector('[data-windows-label]');
+    if (localizedLabel) localizedLabel.textContent = localizedLabel.dataset.windowsLabel.replace('{arch}', architecture.toUpperCase());
+    if (recommendation.dataset.windowsNote) {
+      recommendation.textContent = recommendation.dataset.windowsNote;
+      return;
+    }
     if (detected) {
       recommendation.textContent = language === 'zh'
         ? `根据浏览器提供的信息，建议选择 ${architecture.toUpperCase()}。也可手动选择下方文件。`
