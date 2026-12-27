@@ -59,14 +59,26 @@
     }
 
     function updateStoreLinks() {
+      const storeAvailable = storePicker.selectedOptions[0].dataset.available !== 'false';
+      for (const notice of document.querySelectorAll('[data-store-unavailable]')) {
+        notice.hidden = storeAvailable;
+      }
+      for (const link of document.querySelectorAll('[data-app-store]')) {
+        const url = new URL(link.dataset.storeUrl || link.href);
+        url.pathname = `/${storeRegion}/app/id6830665862`;
+        url.searchParams.set('mt', '12');
+        link.dataset.storeUrl = url.href;
+        if (storeAvailable) {
+          link.href = url.href;
+          link.removeAttribute('aria-disabled');
+        } else {
+          link.removeAttribute('href');
+          link.setAttribute('aria-disabled', 'true');
+        }
+      }
       for (const link of document.querySelectorAll('a[href]')) {
         const url = new URL(link.href);
-        if (link.hasAttribute('data-app-store')) {
-          url.pathname = `/${storeRegion}/app/id6830665862`;
-          url.searchParams.set('mt', '12');
-          link.href = url.href;
-          continue;
-        }
+        if (link.hasAttribute('data-app-store')) continue;
         const isWebsiteLink = url.origin === pageURL.origin && url.pathname.startsWith(new URL('.', pageURL).pathname);
         const preservesRegion = url.searchParams.has('lang') || link.hasAttribute('data-locale-link');
         if (isWebsiteLink && preservesRegion) {

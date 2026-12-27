@@ -11,6 +11,7 @@
     const target = document.querySelector(`#download-windows-${architecture}`);
     if (!target) return;
     primary.removeAttribute('data-app-store');
+    primary.removeAttribute('aria-disabled');
     primary.href = target.href;
     const chineseLabel = primary.querySelector('[data-platform-label="zh"]');
     const englishLabel = primary.querySelector('[data-platform-label="en"]');
